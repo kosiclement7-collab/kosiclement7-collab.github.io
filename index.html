@@ -83,7 +83,7 @@
               View My Projects
             </a>
 
-            <a href="mailto:kosiclement7@gmail.com" class="hero-button">
+            <a href="mailto:kosiclement7@gmail.com" class="hero-button"
               Contact Me
             </a>
 
@@ -902,6 +902,50 @@
   <button id="topButton">↑ Top</button>
 
   <!-- EXISTING JAVASCRIPT -->
+<script>
+const skillIcons = {
+  "Microsoft Excel": "https://cdn.simpleicons.org/microsoftexcel/217346",
+  "SQL & Data Analysis": "https://api.iconify.design/mdi/database-search.svg?color=%234169E1",
+  "Power BI": "https://cdn.simpleicons.org/powerbi/F2C811",
+  "Python": "https://cdn.simpleicons.org/python/3776AB",
+  "HTML5": "https://cdn.simpleicons.org/html5/E34F26",
+  "CSS3": "https://cdn.simpleicons.org/css/1572B6",
+  "JavaScript": "https://cdn.simpleicons.org/javascript/F7DF1E",
+  "React.js": "https://cdn.simpleicons.org/react/61DAFB",
+  "Vue.js": "https://cdn.simpleicons.org/vuedotjs/4FC08D",
+  "Node.js": "https://cdn.simpleicons.org/nodedotjs/339933",
+  "Express.js": "https://cdn.simpleicons.org/express/222222",
+  "REST API Development": "https://api.iconify.design/mdi/api.svg?color=%237C3AED",
+  "PostgreSQL": "https://cdn.simpleicons.org/postgresql/4169E1",
+  "PostGIS": "https://api.iconify.design/mdi/map-marker-radius.svg?color=%23336791",
+  "Supabase": "https://cdn.simpleicons.org/supabase/3FCF8E",
+  "Authentication & Security": "https://api.iconify.design/mdi/shield-lock-outline.svg?color=%230F766E",
+  "Leaflet & GeoJSON": "https://cdn.simpleicons.org/leaflet/199900",
+  "Data Visualisation": "https://api.iconify.design/mdi/chart-box-outline.svg?color=%230D9488",
+  "Financial Modelling": "https://api.iconify.design/mdi/finance.svg?color=%2316A34A",
+  "Data Quality & Validation": "https://api.iconify.design/mdi/clipboard-check-outline.svg?color=%23D97706",
+  "Git & GitHub": "https://cdn.simpleicons.org/github/181717",
+  "Project Management": "https://api.iconify.design/mdi/clipboard-list-outline.svg?color=%237C3AED"
+};
+
+document.querySelectorAll("#skills .skills-container .card").forEach(card => {
+  const heading = card.querySelector("h3");
+  if (!heading) return;
+
+  const iconUrl = skillIcons[heading.textContent.trim()];
+  if (!iconUrl || card.querySelector(".skill-icon")) return;
+
+  const img = document.createElement("img");
+  img.className = "skill-icon";
+  img.src = iconUrl;
+  img.alt = "";
+  img.setAttribute("aria-hidden", "true");
+  img.loading = "lazy";
+
+  heading.before(img);
+});
+</script>
+
   <script src="script.js"></script>
 
 </body>
