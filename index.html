@@ -942,6 +942,19 @@ document.querySelectorAll("#skills .skills-container .card").forEach(card => {
   img.alt = "";
   img.setAttribute("aria-hidden", "true");
   img.loading = "lazy";
+img.onerror = () => {
+  const fallback = document.createElement("span");
+  fallback.className = "skill-icon-fallback";
+
+  const name = heading.textContent.trim();
+  fallback.textContent =
+    name === "Microsoft Excel" ? "XLS" :
+    name === "Power BI" ? "PBI" : "TECH";
+
+  fallback.setAttribute("aria-hidden", "true");
+  img.replaceWith(fallback);
+};
+
 
   heading.before(img);
 });
